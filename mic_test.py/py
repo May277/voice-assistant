@@ -1,0 +1,18 @@
+import speech_recognition as sr
+import pyttsx3
+
+engine = pyttsx3.init()
+engine.say("Testing microphone and speech recognition.")
+engine.runAndWait()
+
+recognizer = sr.Recognizer()
+with sr.Microphone() as source:
+    print("Say something...")
+    recognizer.adjust_for_ambient_noise(source, duration=1)
+    audio = recognizer.listen(source)
+
+try:
+    text = recognizer.recognize_google(audio)
+    print("You said:", text)
+except Exception as e:
+    print("Error:", e)
